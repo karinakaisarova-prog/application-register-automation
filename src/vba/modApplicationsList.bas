@@ -52,6 +52,8 @@ Public Sub CreateMultiFolderApplicationsListCorrected()
     oldCancelKey = Application.EnableCancelKey
 
     On Error GoTo Failed
+    ' Сбрасываем привязку от предыдущего запуска; книга определяется заново.
+    Set gRegisterWorkbook = Nothing
     Application.EnableCancelKey = xlErrorHandler
     Application.ScreenUpdating = False
     Application.EnableEvents = False
