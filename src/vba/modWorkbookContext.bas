@@ -53,6 +53,7 @@ Public Function GetRegisterWorkbook() As Workbook
     Dim candidateWb As Workbook
     Dim candidateNames As String
     Dim candidateCount As Long
+    Dim registerSheetFound As Boolean
 
     If Not gRegisterWorkbook Is Nothing Then
         Set ws = TryGetWorksheet(gRegisterWorkbook, "data")
@@ -99,19 +100,49 @@ Public Function GetRegisterWorkbook() As Workbook
                   "Запустите макрос из подготовленной книги, чтобы однозначно определить место формирования перечня."
     End If
 
-    For Each wb In Application.Workbooks
-        For Each ws In wb.Worksheets
-            If CStr(ws.Range("A1").Text) = "Перечень приложений" Or _
-               CStr(ws.Range("A2").Text) = "№ п/п" Then
-                Set gRegisterWorkbook = wb
-                Set GetRegisterWorkbook = wb
+    candidateCount = 0
+    candidateNames = ""
+    Set candidateWb = Nothing
+
+    If Not ActiveWorkbook Is Nothing Then
+        For Each ws In ActiveWorkbook.Worksheets
+            If IsRegisterSheet(ws) Then
+                Set gRegisterWorkbook = ActiveWorkbook
+                Set GetRegisterWorkbook = ActiveWorkbook
                 Exit Function
             End If
         Next ws
+    End If
+
+    For Each wb In Application.Workbooks
+        registerSheetFound = False
+        For Each ws In wb.Worksheets
+            If IsRegisterSheet(ws) Then
+                registerSheetFound = True
+                Exit For
+            End If
+        Next ws
+
+        If registerSheetFound Then
+            candidateCount = candidateCount + 1
+            If Len(candidateNames) > 0 Then candidateNames = candidateNames & vbCrLf
+            candidateNames = candidateNames & wb.FullName
+            If candidateWb Is Nothing Then Set candidateWb = wb
+        End If
     Next wb
 
+    If candidateCount = 1 Then
+        Set gRegisterWorkbook = candidateWb
+        Set GetRegisterWorkbook = candidateWb
+        Exit Function
+    ElseIf candidateCount > 1 Then
+        Err.Raise vbObjectError + 2103, "GetRegisterWorkbook", _
+                  "Обнаружено несколько открытых книг с существующими перечнями приложений:" & vbCrLf & candidateNames & vbCrLf & _
+                  "Запустите макрос из нужной книги или закройте остальные книги с перечнями."
+    End If
+
     Err.Raise vbObjectError + 2101, "GetRegisterWorkbook", _
-              "Не удалось определить книгу для перечня. Откройте книгу с листом 'data' и запустите макрос из неё."
+              "Не удалось определить книгу для перечня. Откройте книгу с листом 'data' или с существующим перечнем приложений."
 End Function
 
 Private Function TryGetWorksheet(ByVal wb As Workbook, ByVal sheetName As String) As Worksheet
