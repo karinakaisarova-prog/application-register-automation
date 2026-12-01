@@ -43,6 +43,7 @@ Public Sub BuildDataFull()
     Application.ScreenUpdating = False
     Application.EnableEvents = False
 
+    Set gRegisterWorkbook = Nothing
     Set sourceWs = GetActiveRegisterSheet()
     If sourceWs Is Nothing Then
         MsgBox "Не найден лист перечня в книге результата. Сначала сформируйте перечень.", vbExclamation
