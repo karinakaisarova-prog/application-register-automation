@@ -45,6 +45,7 @@ Public Sub RenameFilesFromRegister()
     Application.ScreenUpdating = False
     Application.EnableEvents = False
 
+    Set gRegisterWorkbook = Nothing
     Set ws = GetActiveRegisterSheet()
     If ws Is Nothing Then
         MsgBox "Не найден лист перечня в книге результата. Сначала сформируйте перечень.", vbExclamation
@@ -324,6 +325,7 @@ Public Sub RollbackLastRenameBatch()
     Application.ScreenUpdating = False
     Application.EnableEvents = False
 
+    Set gRegisterWorkbook = Nothing
     If GetRegisterWorkbook() Is Nothing Then
         MsgBox "Не найдена книга результата. Сначала запустите автоматизацию и сформируйте перечень.", _
                vbExclamation, "Откат переименования"
