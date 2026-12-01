@@ -17,6 +17,7 @@ Public Sub AddRegisterControlPanel()
     Dim failureDescription As String
 
     On Error GoTo WorkbookNotFound
+    Set gRegisterWorkbook = Nothing
     Set ws = GetActiveRegisterSheet()
     On Error GoTo 0
 
