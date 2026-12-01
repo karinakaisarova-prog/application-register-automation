@@ -20,9 +20,15 @@ Public Sub ApplyPrintHeadersAndFooters()
     Dim appliedCount As Long
     Dim failedCount As Long
     Dim failedNames As String
+    Dim oldScreenUpdating As Boolean
 
     If ActiveWorkbook Is Nothing Then
         MsgBox "Сначала откройте книгу Excel.", vbExclamation
+        Exit Sub
+    End If
+
+    If TypeName(ActiveSheet) <> "Worksheet" Then
+        MsgBox "Выберите лист Excel перед запуском макроса.", vbExclamation
         Exit Sub
     End If
 
@@ -42,6 +48,7 @@ Public Sub ApplyPrintHeadersAndFooters()
 
     If answer = vbCancel Then Exit Sub
 
+    oldScreenUpdating = Application.ScreenUpdating
     Application.ScreenUpdating = False
     On Error GoTo FatalError
 
@@ -66,7 +73,7 @@ Public Sub ApplyPrintHeadersAndFooters()
         End If
     End If
 
-    Application.ScreenUpdating = True
+    Application.ScreenUpdating = oldScreenUpdating
 
     If failedCount = 0 Then
         MsgBox "Готово! Оформлено листов: " & appliedCount & ".", vbInformation
@@ -77,7 +84,7 @@ Public Sub ApplyPrintHeadersAndFooters()
     Exit Sub
 
 FatalError:
-    Application.ScreenUpdating = True
+    Application.ScreenUpdating = oldScreenUpdating
     MsgBox "Ошибка при оформлении колонтитулов: " & Err.Description, vbCritical
 End Sub
 
