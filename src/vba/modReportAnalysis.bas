@@ -42,6 +42,7 @@ Public Sub ScanWordReportMentions()
 
     Dim registerWb As Workbook
 
+    Set gRegisterWorkbook = Nothing
     On Error Resume Next
     Set registerWb = GetRegisterWorkbook()
     If Err.Number <> 0 Or registerWb Is Nothing Then
@@ -274,6 +275,7 @@ Public Sub CountPagesForRegister()
     Application.ScreenUpdating = False
     Application.EnableEvents = False
 
+    Set gRegisterWorkbook = Nothing
     Set ws = GetActiveRegisterSheet()
     If ws Is Nothing Then
         MsgBox "Не найден лист перечня в книге результата. Сначала сформируйте перечень.", vbExclamation
