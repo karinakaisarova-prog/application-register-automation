@@ -16,7 +16,8 @@ $moduleFiles = @(
     "modBulletListAudit.bas",
     "modRenameFiles.bas",
     "modDataFull.bas",
-    "modSafetySupport.bas"
+    "modSafetySupport.bas",
+    "modPrintHeaders.bas"
 )
 
 foreach ($name in $moduleFiles) {
