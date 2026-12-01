@@ -737,6 +737,33 @@ for path in modules:
                 continue  # метка
             errors.append(f'{path.relative_to(root)}:{number}: call to undefined procedure "{name}"')
 
+# Проверяет макрос печатных колонтитулов: точка запуска, все шесть слотов,
+# имя файла и нумерация страниц в правом верхнем углу, восстановление состояния Excel.
+print_module = root / 'src' / 'vba' / 'modPrintHeaders.bas'
+if print_module.exists():
+    print_source = print_module.read_text(encoding='utf-8-sig')
+    print_guards = (
+        'Public Sub ApplyPrintHeadersAndFooters()',
+        'PickHeaderImage("Левый верхний колонтитул")',
+        'PickHeaderImage("Центральный верхний колонтитул")',
+        'PickHeaderImage("Правый верхний колонтитул")',
+        'PickHeaderImage("Левый нижний колонтитул")',
+        'PickHeaderImage("Центральный нижний колонтитул")',
+        'PickHeaderImage("Правый нижний колонтитул")',
+        '.RightHeader = "&F" & vbLf & "Страница &P из &N"',
+        '.RightHeader = "&G" & vbLf & "&F" & vbLf & "Страница &P из &N"',
+        '.DifferentFirstPageHeaderFooter = False',
+        '.OddAndEvenPagesHeaderFooter = False',
+        '.LockAspectRatio = True',
+        'oldScreenUpdating = Application.ScreenUpdating',
+        'Application.ScreenUpdating = oldScreenUpdating',
+    )
+    for fragment in print_guards:
+        if fragment not in print_source:
+            errors.append('modPrintHeaders.bas: print-header behavior missing: ' + fragment)
+    if 'Public Sub ApplyPrintHeadersAndFooters' not in print_source:
+        errors.append('modPrintHeaders.bas: entry point must be public and runnable from Excel')
+
 print(f'Modules scanned: {len(modules)}; procedures/functions: {sum(len(x) for x in seen.values())}')
 if errors:
     print('\n'.join('ERROR: ' + x for x in errors))
