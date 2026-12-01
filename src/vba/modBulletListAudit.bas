@@ -46,6 +46,7 @@ Public Sub CheckAndFixWordBulletLists()
 
     Dim registerWb As Workbook
 
+    Set gRegisterWorkbook = Nothing
     On Error Resume Next
     Set registerWb = GetRegisterWorkbook()
     If Err.Number <> 0 Or registerWb Is Nothing Then
