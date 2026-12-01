@@ -66,6 +66,7 @@ Public Sub CheckAndNumberWordTables()
     Dim unconfirmedCount As Long
     Dim restoredOk As Boolean
 
+    Set gRegisterWorkbook = Nothing
     On Error Resume Next
     Set registerWb = GetRegisterWorkbook()
     If Err.Number <> 0 Or registerWb Is Nothing Then
