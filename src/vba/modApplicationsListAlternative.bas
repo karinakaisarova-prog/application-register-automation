@@ -7,7 +7,7 @@ Option Explicit
 Private Const MAX_FOLDER_DEPTH As Long = 3
 Private Const FIRST_DATA_ROW As Long = 2
 
-Public Sub CreateMultiFolderApplicationsListCorrected()
+Public Sub CreateMultiFolderApplicationsListAlternative()
 
     Dim fd As FileDialog
     Dim ws As Worksheet
