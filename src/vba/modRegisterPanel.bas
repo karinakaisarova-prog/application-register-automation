@@ -44,7 +44,7 @@ WorkbookNotFound:
     failureNumber = Err.Number
     failureDescription = Err.Description
     On Error GoTo 0
-    MsgBox "Не удалось определить книгу с листом «data»." & vbCrLf & _
+    MsgBox "Не удалось определить целевой лист перечня." & vbCrLf & _
            "Ошибка " & failureNumber & ": " & failureDescription, _
            vbExclamation, "Панель макросов"
     Exit Sub
