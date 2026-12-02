@@ -162,6 +162,9 @@ End Function
 Public Function GetActiveRegisterSheet() As Worksheet
     Dim wb As Workbook
     Dim ws As Worksheet
+    Dim candidateWs As Worksheet
+    Dim registerSheetCount As Long
+    Dim registerNames As String
 
     Set wb = GetRegisterWorkbook()
     If wb Is Nothing Then Exit Function
@@ -179,10 +182,20 @@ Public Function GetActiveRegisterSheet() As Worksheet
 
     For Each ws In wb.Worksheets
         If IsRegisterSheet(ws) Then
-            Set GetActiveRegisterSheet = ws
-            Exit Function
+            registerSheetCount = registerSheetCount + 1
+            If Len(registerNames) > 0 Then registerNames = registerNames & vbCrLf
+            registerNames = registerNames & "— " & ws.Name
+            If candidateWs Is Nothing Then Set candidateWs = ws
         End If
     Next ws
+
+    If registerSheetCount = 1 Then
+        Set GetActiveRegisterSheet = candidateWs
+    ElseIf registerSheetCount > 1 Then
+        Err.Raise vbObjectError + 2104, "GetActiveRegisterSheet", _
+                  "В книге «" & wb.Name & "» найдено несколько листов перечня:" & vbCrLf & registerNames & vbCrLf & _
+                  "Активируйте нужный лист перечня и повторите запуск."
+    End If
 End Function
 
 ' Лист перечня - по заголовкам строки 2. Читается .Text, а не .Value:
