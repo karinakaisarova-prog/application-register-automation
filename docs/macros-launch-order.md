@@ -18,7 +18,7 @@
 | 7 | **Отменить последнее пакетное переименование** | `RollbackLastRenameBatch` — [открыть modRenameFiles.bas](../src/vba/modRenameFiles.bas) | Только если требуется отменить последний пакет переименования. Проверьте журнал и фактические имена файлов. |
 | 8 | **Проверить и пронумеровать таблицы Word** | `CheckAndNumberWordTables` — [открыть modTableNumbering.bas](../src/vba/modTableNumbering.bas) | Отдельно проверить подписи над таблицами и поля SEQ. Изменения подтверждать только после просмотра отчёта проверки. |
 | 9 | **Проверить и исправить маркированные списки Word** | `CheckAndFixWordBulletLists` — [открыть modBulletListAudit.bas](../src/vba/modBulletListAudit.bas) | Найти ручные маркеры вместо списков Word; просмотреть предварительный отчёт до подтверждения исправлений. |
-| 10 | **Оформить печатные колонтитулы Excel** | `ApplyPrintHeadersAndFooters` — [открыть modPrintHeaders.bas](../src/vba/modPrintHeaders.bas) | Выбрать изображения для верхних и нижних колонтитулов, затем применить оформление к активному листу или всей книге. В правом верхнем углу выводятся имя файла и «Страница X из Y». Подробности — [инструкция по колонтитулам](print-headers-macro.md). |
+| — | **Оформить печатные колонтитулы Excel** | [`ApplyPrintHeadersAndFooters`](https://github.com/karinakaisarova-prog/vba-macros/blob/main/excel/PrintHeaders.bas) | Отдельный макрос из репозитория [vba-macros](https://github.com/karinakaisarova-prog/vba-macros). Инструкция: [print-headers.md](https://github.com/karinakaisarova-prog/vba-macros/blob/main/docs/print-headers.md). |
 
 ## Короткий порядок
 
@@ -28,7 +28,7 @@
 4. По необходимости выполнить [**4 и 5 — анализ Word-отчёта и подсчёт страниц**](../src/vba/modReportAnalysis.bas).
 5. Если требуется изменить имена файлов — проверить перечень и только потом запустить [**6 — переименование**](../src/vba/modRenameFiles.bas). Для отмены последнего пакета — процедура `RollbackLastRenameBatch` в том же модуле.
 6. Проверку Word выполнять отдельно: [**8 — таблицы**](../src/vba/modTableNumbering.bas), [**9 — маркированные списки**](../src/vba/modBulletListAudit.bas).
-7. Для печатного оформления Excel использовать [**10 — колонтитулы и нумерация страниц**](print-headers-macro.md).
+7. Для печатного оформления Excel использовать макрос [**ApplyPrintHeadersAndFooters**](https://github.com/karinakaisarova-prog/vba-macros/blob/main/excel/PrintHeaders.bas) из отдельного репозитория VBA-макросов.
 
 ## Вспомогательный модуль и ограничения
 
@@ -37,7 +37,7 @@
 - [`modWorkbookContext.bas`](../src/vba/modWorkbookContext.bas) — определяет рабочую книгу, в которой находятся лист `data` и перечень.
 - Этапы 4 и 5 — разные процедуры одного модуля.
 - Этапы 8 и 9 могут изменять Word-документ после подтверждения; проверяйте только на резервной копии.
-- Этап 10 изменяет настройки печати выбранных листов Excel; сначала проверяйте на копии книги.
+- Макрос колонтитулов находится в отдельном репозитории VBA-макросов и изменяет настройки печати всех листов активной книги.
 - Наличие процедуры в репозитории не означает, что она уже успешно скомпилирована и проверена в Excel/Word.
 
 ## Панель кнопок на листе перечня
