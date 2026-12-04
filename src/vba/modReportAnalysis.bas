@@ -211,11 +211,16 @@ Failed:
                 Else
                     Err.Clear
                     damagedWs.Name = RESULT_SHEET
-                    recoveryNote = "Не удалось вернуть резервной копии исходное имя. Резервная копия сохранена: " & backupWs.Name
+                    If Err.Number = 0 Then
+                        recoveryNote = "Не удалось вернуть резервной копии исходное имя. Лист с неполными результатами возвращён под именем " & RESULT_SHEET & "; прежние результаты сохранены в листе " & backupWs.Name
+                    Else
+                        Err.Clear
+                        recoveryNote = "Не удалось вернуть резервной копии исходное имя и переименовать неполный лист. Прежние результаты сохранены в листе " & backupWs.Name & "; неполный лист: " & damagedWs.Name
+                    End If
                 End If
             Else
                 Err.Clear
-                recoveryNote = "Не удалось безопасно переименовать неполный лист. Резервная копия сохранена: " & backupWs.Name
+                recoveryNote = "Не удалось безопасно переименовать неполный лист. Прежние результаты сохранены в листе " & backupWs.Name & "; лист с неполными результатами: " & damagedWs.Name
             End If
         End If
     ElseIf Not ws Is Nothing And Not originalSheetExisted Then
