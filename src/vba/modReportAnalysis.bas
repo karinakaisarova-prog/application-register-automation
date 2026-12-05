@@ -543,12 +543,43 @@ Private Function MentionWorksheetExists(ByVal sheetName As String) As Boolean
 End Function
 
 Private Function GetOrCreateReportSheet(ByVal sheetName As String) As Worksheet
+    Dim wb As Workbook
+    Dim createdWs As Worksheet
+    Dim oldAlerts As Boolean
+    Dim originalError As Long
+    Dim originalDescription As String
+    Dim cleanupError As String
+
+    Set wb = GetRegisterWorkbook()
     On Error Resume Next
-    Set GetOrCreateReportSheet = GetRegisterWorkbook().Worksheets(sheetName)
+    Set GetOrCreateReportSheet = wb.Worksheets(sheetName)
     On Error GoTo 0
-    If GetOrCreateReportSheet Is Nothing Then
-        Set GetOrCreateReportSheet = GetRegisterWorkbook().Worksheets.Add(After:=GetRegisterWorkbook().Worksheets(GetRegisterWorkbook().Worksheets.Count))
-        GetOrCreateReportSheet.Name = sheetName
+    If Not GetOrCreateReportSheet Is Nothing Then Exit Function
+
+    oldAlerts = Application.DisplayAlerts
+    On Error GoTo CreateFailed
+    Set createdWs = wb.Worksheets.Add(After:=wb.Worksheets(wb.Worksheets.Count))
+    createdWs.Name = sheetName
+    Set GetOrCreateReportSheet = createdWs
+    Exit Function
+
+CreateFailed:
+    originalError = Err.Number
+    originalDescription = Err.Description
+    On Error Resume Next
+    If Not createdWs Is Nothing Then
+        Application.DisplayAlerts = False
+        Err.Clear
+        createdWs.Delete
+        If Err.Number <> 0 Then cleanupError = Err.Description
+    End If
+    Application.DisplayAlerts = oldAlerts
+    On Error GoTo 0
+    If Len(cleanupError) > 0 Then
+        Err.Raise originalError, "GetOrCreateReportSheet", originalDescription & _
+                  ". Не удалось удалить временный лист: " & cleanupError
+    Else
+        Err.Raise originalError, "GetOrCreateReportSheet", originalDescription
     End If
 End Function
 
