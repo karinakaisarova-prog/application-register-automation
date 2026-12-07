@@ -86,7 +86,7 @@ Public Sub ScanWordReportMentions()
         ' Копию берём по позиции: у скрытого листа копия не становится активной,
         ' и ActiveSheet указал бы на чужой лист (например, перечень).
         Set backupWs = ws.Parent.Sheets(ws.Index + 1)
-        backupName = "tmpMentions_" & Format$(Now, "yymmdd_hhnnss") & "_" & CStr(GetRegisterWorkbook().Worksheets.Count)
+        backupName = GetUniqueMentionBackupName()
         backupWs.Name = backupName
         Set ws = GetRegisterWorkbook().Worksheets(RESULT_SHEET)
     Else
@@ -520,6 +520,19 @@ End Function
 Private Function IsWebAddress(ByVal value As String) As Boolean
     value = LCase$(Trim$(value))
     IsWebAddress = (Left$(value, 7) = "http://" Or Left$(value, 8) = "https://")
+End Function
+
+Private Function GetUniqueMentionBackupName() As String
+    Dim candidate As String
+    Dim suffix As Long
+
+    suffix = 1
+    Do
+        candidate = "tmpMentions_" & Format$(Now, "yymmdd_hhnnss") & "_" & CStr(suffix)
+        If Not MentionWorksheetExists(candidate) Then Exit Do
+        suffix = suffix + 1
+    Loop
+    GetUniqueMentionBackupName = candidate
 End Function
 
 Private Function GetUniqueMentionRecoveryName() As String
