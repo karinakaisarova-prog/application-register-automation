@@ -329,7 +329,8 @@ Public Sub CheckAndNumberWordTables()
                "строки «ОШИБКА» в отчёте, проверьте их в документе." & vbCrLf, "") & _
            "Подписей добавлено или преобразовано: " & insertedCount & vbCrLf & _
            IIf(manualCheckCount > 0, "Подписей для ручной проверки (не менялись): " & manualCheckCount & vbCrLf, "") & _
-           "Поля Word обновлены, документ сохранён." & vbCrLf & _
+           IIf(unconfirmedCount > 0, "Документ сохранён; поля Word подтверждены не для всех таблиц." & vbCrLf, _
+               "Поля Word обновлены, документ сохранён." & vbCrLf) & _
            "Резервная копия: " & backupPath & vbCrLf & _
            "Итоговый список: лист '" & TABLE_REPORT_SHEET & "'.", _
            IIf(unconfirmedCount > 0, vbExclamation, vbInformation), "Нумерация таблиц"

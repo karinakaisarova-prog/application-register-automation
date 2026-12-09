@@ -584,6 +584,10 @@ Private Function TryRenameFile(ByVal oldPath As String, ByVal newPath As String)
     ' FileSystemObject понимает любые буквы в именах (оператор Name - только кодировку Windows)
     Set fso = CreateObject("Scripting.FileSystemObject")
     fso.MoveFile oldPath, newPath
+    ' Переименование считается успешным, только если файл действительно появился под новым именем
+    If Not PathExists(newPath) Then
+        TryRenameFile = "После переименования файл не найден по новому пути - проверьте вручную старый и новый путь: " & oldPath & " -> " & newPath
+    End If
     Exit Function
 RenameError:
     savedErrNumber = Err.Number

@@ -1,3 +1,4 @@
+Attribute VB_Name = "modAnonymizeWorkbook"
 Option Explicit
 
 Public Sub AnonymizeTextData()
