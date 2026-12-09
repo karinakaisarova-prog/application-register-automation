@@ -586,7 +586,11 @@ Private Function TryRenameFile(ByVal oldPath As String, ByVal newPath As String)
     fso.MoveFile oldPath, newPath
     ' Переименование считается успешным, только если файл действительно появился под новым именем
     If Not PathExists(newPath) Then
-        TryRenameFile = "После переименования файл не найден по новому пути - проверьте вручную старый и новый путь: " & oldPath & " -> " & newPath
+        If PathExists(oldPath) Then
+            TryRenameFile = "Файл не переименован: он остался под прежним именем."
+        Else
+            TryRenameFile = "После переименования файл не найден ни по новому, ни по старому пути - проверьте вручную: " & oldPath & " -> " & newPath
+        End If
     End If
     Exit Function
 RenameError:
