@@ -1176,10 +1176,13 @@ End Sub
 ' Файлы, которые не попадают в перечень
 Private Function IsSkippedFile(ByVal fileItem As Object) As Boolean
     Dim registerPath As String
+
+    ' Ошибка определения рабочей книги не должна скрываться обработчиком ошибок свойств файла.
+    registerPath = GetRegisterWorkbook().FullName
+
     On Error Resume Next
     If Left$(CStr(fileItem.Name), 2) = "~$" Then IsSkippedFile = True: Exit Function
     If (fileItem.Attributes And 2) <> 0 Then IsSkippedFile = True: Exit Function   ' скрытый
-    registerPath = GetRegisterWorkbook().FullName
     If Len(registerPath) > 0 Then
         If StrComp(CStr(fileItem.Path), registerPath, vbTextCompare) = 0 Then IsSkippedFile = True
     End If
